@@ -13,6 +13,7 @@ Per point the scores are averaged over 8, 32 or all 75 photos. The smaller draws
 are different for every point, which gives the roughness a training step sees.
 
   python surface.py --site ../../portfolio --grid 129
+  python surface.py --facts
 """
 
 import argparse
@@ -106,6 +107,29 @@ def slices(shipped, sentinel, epic, route, epochs, store):
            "share": float((spread[:2] ** 2).sum() / (spread ** 2).sum())}
 
 
+def facts():
+    """
+    What the write-up says about the ground between the networks: the highest point
+    on the straight line from the demo's network to each of the others, how far
+    apart they are, and how much a draw of 8 or 32 photos changes the loss of one network.
+    """
+    X, Y, _ = load("epic_test")
+    stored = lambda name: torch.load(RUNS / f"{name}.pth", weights_only=True)["weights"].numpy().astype(np.float32)  # noqa: E731
+    demo = stored("full-disk-42")
+    others = {"sentinel": "published", "epic": "none-study-42", "sibling": "full-disk-43"}
+    found = {"length": float(np.linalg.norm(demo)), "lines": {}}
+    for name, run in others.items():
+        start_worker([demo, stored(run)], X.numpy(), Y.numpy().astype(np.float64))
+        line = np.array([score([1 - t, t]).mean(1) for t in np.linspace(0, 1, 41)])
+        top = int(line[:, 1].argmax())
+        found["lines"][name] = {"distance": float(np.linalg.norm(demo - stored(run))), "worst_km": float(line[top, 1]), "at": top / 40, "end_km": float(line[-1, 1])}
+    photos = score([1, 0])[0]
+    rng = np.random.default_rng(0)
+    found["draws"] = {str(n): [float(v) for v in np.quantile([photos[rng.choice(len(photos), n, replace=False)].mean() for _ in range(4000)], [0.05, 0.95])] for n in SIZES[:2]}
+    (DATA / "surface_facts.json").write_text(json.dumps(found, indent=2))
+    print(json.dumps(found, indent=2))
+
+
 def main(args):
     """Score every grid point and write the files the page reads."""
     public = Path(args.site) / "public"
@@ -162,7 +186,12 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--site", required=True)
+    parser.add_argument("--site")
+    parser.add_argument("--facts", action="store_true", help="only measure the ground between the networks")
     parser.add_argument("--grid", type=int, default=129)
     parser.add_argument("--workers", type=int, default=os.cpu_count())
-    main(parser.parse_args())
+    options = parser.parse_args()
+    if options.facts:
+        facts()
+    else:
+        main(options)

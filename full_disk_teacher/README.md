@@ -46,6 +46,11 @@ The same recipe for every teacher, seeds 42 and 43:
 On the 75 photos the VIIRS runs overlap with the runs without a teacher. On other
 years they do not.
 
+On the wide test the July network is worst where the camera is far from the equator:
+1,663 km between 30 and 20 degrees south and 1,752 km north of 20 degrees, against
+885 to 999 km in between. The 75 test photos are all from 8.6 to 14.6 degrees north.
+The network with VIIRS views stays between 212 and 353 km.
+
 One real picture per weather satellite, distance in km:
 
 | Network | GOES East | GOES West | GEO-KOMPSAT-2A |

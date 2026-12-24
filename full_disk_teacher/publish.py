@@ -2,7 +2,7 @@
 Hand the results to the portfolio: weights for the browser, the numbers of the
 write-up, and the strip that compares EPIC photos with rendered views.
 
-  python evaluate.py cameras && python evaluate.py wide && python publish.py --site ../../portfolio
+  python evaluate.py cameras && python evaluate.py wide && python surface.py --facts && python publish.py --site ../../portfolio
 
 The browser runs seed 42. It is the first seed, not the best one.
 """
@@ -66,6 +66,7 @@ def main(args):
         "same_recipe": {t: [score(f"{t}-study-{s}")["mean_haversine_km"] for s in (42, 43)] for t in ("none", "sentinel", "viirs")},
         "cameras": {k: v for k, v in json.loads((DATA / "cameras.json").read_text()).items() if k in ("published", "full-disk-42", "robust")},
         "wide": json.loads((DATA / "wide.json").read_text()),
+        "surface": json.loads((DATA / "surface_facts.json").read_text()),
         "test_dates": split_dates()["test_dates"],
     }
     file.write_text(json.dumps(metrics, indent=2) + "\n")

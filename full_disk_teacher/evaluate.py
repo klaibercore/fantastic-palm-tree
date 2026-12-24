@@ -107,14 +107,21 @@ def far_from_training(gap=3):
     return torch.from_numpy(data["X"][keep]).permute(0, 3, 1, 2), torch.from_numpy(data["Y"][keep]), data["date"][keep]
 
 
+BANDS = range(-30, 30, 10)  # degrees of latitude the camera was above
+
+
 def wide(args):
     """Every matching network on the wide test."""
     X, Y, days = far_from_training()
     print(f"{len(X)} photos from {len(set(days.tolist()))} days, {min(days)} to {max(days)}")
-    result = {"photos": len(X), "days": len(set(days.tolist())), "first": min(days), "last": max(days), "models": {}}
+    result = {"photos": len(X), "days": len(set(days.tolist())), "first": min(days), "last": max(days), "models": {}, "by_latitude": {},
+              "bands": [{"from": a, "photos": int(((Y[:, 1] >= a) & (Y[:, 1] < a + 10)).sum())} for a in BANDS],
+              "test_latitudes": [load("epic_test")[1][:, 1].min().item(), load("epic_test")[1][:, 1].max().item()]}
     for path in sorted(RUNS.glob(f"{args.name}*.pth")):
         s = summary(outputs(path, X), Y)
         result["models"][path.stem] = s
+        km = distance_km(outputs(path, X), Y)
+        result["by_latitude"][path.stem] = [km[(Y[:, 1] >= a) & (Y[:, 1] < a + 10)].mean().item() for a in BANDS]
         line(path.stem, s)
     group = [outputs(p, X) for p in sorted(RUNS.glob("full-disk-*.pth"), key=seed_of)]
     result["models"]["full-disk-all"] = summary(torch.stack(group).mean(0), Y)
