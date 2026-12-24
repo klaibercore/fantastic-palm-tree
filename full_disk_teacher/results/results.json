@@ -1,0 +1,237 @@
+{
+  "models": {
+    "fulldisc": {
+      "n": 75,
+      "mean_haversine_km": 161.29931640625,
+      "median_haversine_km": 142.7770538330078,
+      "p95_haversine_km": 348.553955078125,
+      "pct_within_1000km": 100.0,
+      "pct_within_2000km": 100.0
+    },
+    "fulldisc_ensemble": {
+      "n": 75,
+      "mean_haversine_km": 130.21221923828125,
+      "median_haversine_km": 112.42056274414062,
+      "p95_haversine_km": 335.3570251464844,
+      "pct_within_1000km": 100.0,
+      "pct_within_2000km": 100.0,
+      "members": 5
+    },
+    "any_camera": {
+      "n": 75,
+      "mean_haversine_km": 318.5070495605469,
+      "median_haversine_km": 281.7410888671875,
+      "p95_haversine_km": 700.0927734375,
+      "pct_within_1000km": 98.66666793823242,
+      "pct_within_2000km": 100.0
+    }
+  },
+  "epic_frames": 1832,
+  "views": 48000,
+  "days": 483,
+  "correlation": 0.87,
+  "generated": "2026-12-24",
+  "seeds": [
+    {
+      "seed": 42,
+      "km": 161.29931640625
+    },
+    {
+      "seed": 43,
+      "km": 152.66104125976562
+    },
+    {
+      "seed": 44,
+      "km": 146.7581329345703
+    },
+    {
+      "seed": 45,
+      "km": 180.50439453125
+    },
+    {
+      "seed": 46,
+      "km": 154.06451416015625
+    }
+  ],
+  "steps": [
+    {
+      "k": 1,
+      "km": 161.29931640625
+    },
+    {
+      "k": 2,
+      "km": 137.42385864257812
+    },
+    {
+      "k": 3,
+      "km": 125.61524963378906
+    },
+    {
+      "k": 4,
+      "km": 131.48477172851562
+    },
+    {
+      "k": 5,
+      "km": 130.21221923828125
+    }
+  ],
+  "same_recipe": {
+    "none": [
+      482.39990234375,
+      418.4013366699219
+    ],
+    "sentinel": [
+      757.385009765625,
+      839.7364501953125
+    ],
+    "viirs": [
+      330.07403564453125,
+      453.9368896484375
+    ]
+  },
+  "cameras": {
+    "full-disk-42": {
+      "gk2a": 731.8223266601562,
+      "goes-east": 1079.8431396484375,
+      "goes-west": 397.3460388183594
+    },
+    "published": {
+      "gk2a": 3770.004150390625,
+      "goes-east": 3787.4873046875,
+      "goes-west": 293.7223205566406
+    },
+    "robust": {
+      "gk2a": 321.77264404296875,
+      "goes-east": 421.3146057128906,
+      "goes-west": 142.61636352539062
+    }
+  },
+  "wide": {
+    "photos": 3746,
+    "days": 250,
+    "first": "2015-06-17",
+    "last": "2023-11-10",
+    "models": {
+      "full-disk-42": {
+        "n": 3746,
+        "mean_haversine_km": 251.68006896972656,
+        "median_haversine_km": 216.76222229003906,
+        "p95_haversine_km": 559.8643188476562,
+        "pct_within_1000km": 99.81313347816467,
+        "pct_within_2000km": 99.94661211967468
+      },
+      "full-disk-43": {
+        "n": 3746,
+        "mean_haversine_km": 270.2456970214844,
+        "median_haversine_km": 234.3104248046875,
+        "p95_haversine_km": 592.8218383789062,
+        "pct_within_1000km": 99.54618215560913,
+        "pct_within_2000km": 99.94661211967468
+      },
+      "full-disk-44": {
+        "n": 3746,
+        "mean_haversine_km": 257.2727966308594,
+        "median_haversine_km": 225.2835693359375,
+        "p95_haversine_km": 558.60986328125,
+        "pct_within_1000km": 99.83983039855957,
+        "pct_within_2000km": 99.94661211967468
+      },
+      "full-disk-45": {
+        "n": 3746,
+        "mean_haversine_km": 266.6149597167969,
+        "median_haversine_km": 230.93658447265625,
+        "p95_haversine_km": 586.0913696289062,
+        "pct_within_1000km": 99.67966079711914,
+        "pct_within_2000km": 99.89321827888489
+      },
+      "full-disk-46": {
+        "n": 3746,
+        "mean_haversine_km": 249.43478393554688,
+        "median_haversine_km": 213.6111297607422,
+        "p95_haversine_km": 544.7025756835938,
+        "pct_within_1000km": 99.78643655776978,
+        "pct_within_2000km": 99.94661211967468
+      },
+      "none-study-42": {
+        "n": 3746,
+        "mean_haversine_km": 797.4708862304688,
+        "median_haversine_km": 672.0231323242188,
+        "p95_haversine_km": 1824.8150634765625,
+        "pct_within_1000km": 72.39722609519958,
+        "pct_within_2000km": 96.52963280677795
+      },
+      "none-study-43": {
+        "n": 3746,
+        "mean_haversine_km": 874.3717041015625,
+        "median_haversine_km": 746.4752807617188,
+        "p95_haversine_km": 1947.7890625,
+        "pct_within_1000km": 66.25733971595764,
+        "pct_within_2000km": 95.46182751655579
+      },
+      "published": {
+        "n": 3746,
+        "mean_haversine_km": 1194.86083984375,
+        "median_haversine_km": 989.7575073242188,
+        "p95_haversine_km": 2666.078125,
+        "pct_within_1000km": 50.40042996406555,
+        "pct_within_2000km": 87.2397243976593
+      },
+      "robust": {
+        "n": 3746,
+        "mean_haversine_km": 339.3269348144531,
+        "median_haversine_km": 304.1664123535156,
+        "p95_haversine_km": 722.1622924804688,
+        "pct_within_1000km": 99.11906123161316,
+        "pct_within_2000km": 100.0
+      },
+      "sentinel-study-42": {
+        "n": 3746,
+        "mean_haversine_km": 1299.336669921875,
+        "median_haversine_km": 1009.177978515625,
+        "p95_haversine_km": 3052.9736328125,
+        "pct_within_1000km": 49.51948821544647,
+        "pct_within_2000km": 84.32995080947876
+      },
+      "sentinel-study-43": {
+        "n": 3746,
+        "mean_haversine_km": 1555.628662109375,
+        "median_haversine_km": 1158.2003173828125,
+        "p95_haversine_km": 4013.668212890625,
+        "pct_within_1000km": 41.75119996070862,
+        "pct_within_2000km": 79.25787568092346
+      },
+      "viirs-study-42": {
+        "n": 3746,
+        "mean_haversine_km": 445.3695068359375,
+        "median_haversine_km": 376.5772705078125,
+        "p95_haversine_km": 967.2463989257812,
+        "pct_within_1000km": 95.46182751655579,
+        "pct_within_2000km": 99.81313347816467
+      },
+      "viirs-study-43": {
+        "n": 3746,
+        "mean_haversine_km": 497.2726135253906,
+        "median_haversine_km": 449.7094421386719,
+        "p95_haversine_km": 1007.1210327148438,
+        "pct_within_1000km": 94.84784007072449,
+        "pct_within_2000km": 99.86652135848999
+      },
+      "full-disk-all": {
+        "n": 3746,
+        "mean_haversine_km": 229.85073852539062,
+        "median_haversine_km": 195.02809143066406,
+        "p95_haversine_km": 518.5310668945312,
+        "pct_within_1000km": 99.83983039855957,
+        "pct_within_2000km": 99.94661211967468
+      }
+    }
+  },
+  "test_dates": [
+    "2026-03-31",
+    "2026-04-05",
+    "2026-04-09",
+    "2026-04-14",
+    "2026-04-17",
+    "2026-04-21"
+  ]
+}
